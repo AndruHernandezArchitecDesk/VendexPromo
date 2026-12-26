@@ -1,0 +1,13 @@
+{
+  "name": "vendex-promo-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vendex Promo Web — script raíz para levantar el proyecto completo",
+  "scripts": {
+    "dev": "bash ./dev.sh",
+    "start": "bash ./dev.sh",
+    "stop": "bash ./dev.sh stop",
+    "status": "bash ./dev.sh status",
+    "restart": "bash ./dev.sh restart"
+  }
+}

@@ -1,0 +1,30 @@
+@Vendex_PromoWeb_HostAddress = http://localhost:5272
+
+GET {{Vendex_PromoWeb_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+GET {{Vendex_PromoWeb_HostAddress}}/api/public/product
+Accept: application/json
+
+###
+
+GET {{Vendex_PromoWeb_HostAddress}}/api/public/features
+Accept: application/json
+
+###
+
+POST {{Vendex_PromoWeb_HostAddress}}/api/public/contact
+Content-Type: application/json
+
+{
+  "fullName": "Juan Pérez",
+  "companyName": "Repuesteras SA",
+  "email": "juan@example.com",
+  "phone": "0999999999",
+  "interest": "demo",
+  "message": "Quisiera una demostración de Vendex para mi negocio."
+}
+
+###
