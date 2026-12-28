@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { VetxiMark } from '../../../shared/components/BrandMarks'
 import { CheckIcon } from '../../../shared/components/Icons'
+import vetxiRobot from '../../../assets/brand/vetxi-robot.webp'
 import {
   evidenceLevels,
   roleOutcomes,
@@ -49,7 +50,14 @@ export function VetxiSection() {
         <div className="vetxi__grid">
           <div className="vetxi__copy">
             <div className="vetxi__brand">
-              <VetxiMark className="vetxi__mark" />
+              <img
+                className="vetxi__robot"
+                src={vetxiRobot}
+                alt=""
+                width={620}
+                height={611}
+                aria-hidden="true"
+              />
               <div>
                 <p className="vetxi__name">Vetxi</p>
                 <p className="vetxi__role">Agente de IA de Vendex</p>

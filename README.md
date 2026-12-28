@@ -12,8 +12,8 @@ información de producto en [`docs/PRESENTACION_VENDEX.md`](docs/PRESENTACION_VE
 
 - **Fase 2 — Base técnica:** resuelta.
 - **Fase 3 — Sitio público:** implementada (landing responsive, secciones de
-  producto, SRI, Vetxi, cómo funciona, preguntas frecuentes y contacto con
-  persistencia real en PostgreSQL).
+  producto, galería de capturas reales del sistema, SRI, Vetxi, cómo funciona,
+  preguntas frecuentes y contacto con persistencia real en PostgreSQL).
 - **Fases 4 a 6 — Cuentas, pruebas, descargas y administración:** pendientes.
   Requieren cerrar las decisiones de la sección 17 del análisis (política de
   prueba, RUC/duplicados, activación, proveedor SMTP, alojamiento del instalador
@@ -212,6 +212,28 @@ dotnet build Vendex.PromoWeb.slnx
   internos.
 - Límite de peticiones en el formulario público (5/minuto por IP).
 - La landing no usa cookies ni rastreadores de terceros.
+
+## Capturas y recursos de marca
+
+La landing usa recursos derivados del sistema y de la identidad oficial de
+Vendex. Los archivos publicados viven solo en
+`frontend/src/assets/capturas/` y `frontend/src/assets/brand/` (WebP
+optimizado); los PDF/ODT originales y las imágenes sin tratar no se guardan en
+el repositorio.
+
+- **Capturas reales de Vendex 2.0:** dashboard en los temas Claro, Cyberpunk,
+  Pink Blossom y Nature Breeze, además de facturación, inventario, caja,
+  reportería y login. Son capturas reales con datos de demostración; los datos
+  sensibles se difuminaron directamente en el mapa de bits (saludo del usuario,
+  datos de contacto del emisor, nombres de empresa ilegibles reemplazados por
+  «MI EMPRESA»).
+- **Factura electrónica real:** RIDE de una factura autorizada por el SRI en
+  ambiente de pruebas, recortada antes del pie de página. El logotipo, nombre,
+  RUC y contacto del emisor, el número de autorización y el código de barras con
+  la clave de acceso están difuminados en la imagen.
+- **Marca oficial:** la «V» del logotipo Vendex se usa en el encabezado, pie y
+  favicon; las ilustraciones de Vetxi se derivaron de su arte oficial con fondo
+  transparente.
 
 ## Próximos pasos (Fases 4 a 6)
 

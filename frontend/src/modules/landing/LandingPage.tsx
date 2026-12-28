@@ -7,6 +7,7 @@ import { HowItWorks } from './components/HowItWorks'
 import { ProblemsSection } from './components/ProblemsSection'
 import { ProductModules } from './components/ProductModules'
 import { ProofStrip } from './components/ProofStrip'
+import { SistemaGallery } from './components/SistemaGallery'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { SriFlow } from './components/SriFlow'
@@ -41,6 +42,7 @@ export function LandingPage() {
         <ProofStrip />
         <ProblemsSection />
         <ProductModules />
+        <SistemaGallery onRequestDemo={requestDemo} />
         <SriFlow />
         <VetxiSection />
         <HowItWorks />

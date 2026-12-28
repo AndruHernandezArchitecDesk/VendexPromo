@@ -1,5 +1,6 @@
 import { VetxiMark } from '../../../shared/components/BrandMarks'
 import { CheckIcon } from '../../../shared/components/Icons'
+import facturaRide from '../../../assets/capturas/factura-ride.webp'
 
 interface HeroProps {
   onRequestDemo: () => void
@@ -41,89 +42,20 @@ export function Hero({ onRequestDemo, onRequestTrial }: HeroProps) {
         </div>
 
         <div className="hero__stage">
-          <div className="receipt-wrap">
-            <div className="receipt-frame">
-              <article
-                className="receipt"
-                aria-label="Ejemplo ilustrativo de una factura electrónica emitida con Vendex y autorizada por el SRI"
-              >
-                <header className="receipt__head">
-                  <div>
-                    <p className="receipt__brand">Vendex</p>
-                    <p className="receipt__doc">Factura de venta</p>
-                  </div>
-                  <div className="receipt__meta">
-                    <span>N.º 001-002-000012345</span>
-                    <span>26 dic 2026, 10:42</span>
-                  </div>
-                </header>
-
-                <div className="receipt__client">
-                  <span>Cliente</span>
-                  <strong>Juan Pérez</strong>
-                </div>
-
-                <ul className="receipt__items">
-                  <li>
-                    <span className="receipt__qty">1 ×</span>
-                    <span className="receipt__item">
-                      Amortiguador delantero
-                      <small>Hilux 2020</small>
-                    </span>
-                    <span className="receipt__amount">$84,50</span>
-                  </li>
-                  <li>
-                    <span className="receipt__qty">2 ×</span>
-                    <span className="receipt__item">
-                      Filtro de aceite
-                      <small>Universal</small>
-                    </span>
-                    <span className="receipt__amount">$16,40</span>
-                  </li>
-                </ul>
-
-                <dl className="receipt__totals">
-                  <div>
-                    <dt>Subtotal</dt>
-                    <dd>$100,90</dd>
-                  </div>
-                  <div>
-                    <dt>IVA 15 %</dt>
-                    <dd>$15,14</dd>
-                  </div>
-                  <div className="receipt__total">
-                    <dt>Total</dt>
-                    <dd>$116,04</dd>
-                  </div>
-                </dl>
-
-                <div className="receipt__sri">
-                  <p className="receipt__sri-title">Estado en el SRI</p>
-                  <ol
-                    className="receipt__steps"
-                    aria-label="Pasos de autorización del comprobante"
-                  >
-                    <li className="receipt__step receipt__step--signed">
-                      <span className="receipt__dot">
-                        <CheckIcon />
-                      </span>
-                      Firmada
-                    </li>
-                    <li className="receipt__step receipt__step--sent">
-                      <span className="receipt__dot">
-                        <CheckIcon />
-                      </span>
-                      Enviada
-                    </li>
-                    <li className="receipt__step receipt__step--authorized">
-                      <span className="receipt__dot">
-                        <CheckIcon />
-                      </span>
-                      Autorizada
-                    </li>
-                  </ol>
-                </div>
-              </article>
+          <figure className="invoice-wrap">
+            <div className="invoice-frame">
+              <span className="invoice-badge">
+                <CheckIcon />
+                Autorizada por el SRI
+              </span>
+              <img
+                className="invoice-sheet"
+                src={facturaRide}
+                alt="Factura electrónica real emitida con Vendex y autorizada por el SRI, en ambiente de pruebas, con los datos del emisor, la autorización y el código de barras difuminados."
+                width={1150}
+                height={1124}
+                decoding="async"
+              />
             </div>
 
             <aside className="vetxi-note">
@@ -133,7 +65,12 @@ export function Hero({ onRequestDemo, onRequestTrial }: HeroProps) {
                 Quedan 6 amortiguadores en la matriz y 2 en la sucursal Norte.
               </p>
             </aside>
-          </div>
+
+            <figcaption className="invoice-caption">
+              Factura real emitida con Vendex en ambiente de pruebas. Datos
+              sensibles difuminados.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

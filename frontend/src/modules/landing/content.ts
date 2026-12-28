@@ -1,3 +1,13 @@
+import sistemaClaro from '../../assets/capturas/sistema-claro.webp'
+import sistemaCyberpunk from '../../assets/capturas/sistema-cyberpunk.webp'
+import sistemaPink from '../../assets/capturas/sistema-pink-blossom.webp'
+import sistemaNature from '../../assets/capturas/sistema-nature-breeze.webp'
+import sistemaFacturacion from '../../assets/capturas/sistema-facturacion.webp'
+import sistemaInventario from '../../assets/capturas/sistema-inventario.webp'
+import sistemaCaja from '../../assets/capturas/sistema-caja.webp'
+import sistemaReporteria from '../../assets/capturas/sistema-reporteria.webp'
+import sistemaLogin from '../../assets/capturas/sistema-login.webp'
+
 export type ContactInterest = 'trial' | 'demo' | 'info'
 
 export interface NavLinkItem {
@@ -7,6 +17,7 @@ export interface NavLinkItem {
 
 export const navItems: NavLinkItem[] = [
   { label: 'Producto', href: '#producto' },
+  { label: 'Sistema', href: '#sistema' },
   { label: 'Vetxi', href: '#vetxi' },
   { label: 'Cómo funciona', href: '#como-funciona' },
   { label: 'Preguntas', href: '#preguntas' },
@@ -302,6 +313,94 @@ export const productModules: ProductModule[] = [
       value: 'Cola local activa',
       note: 'Cuando vuelve internet, Vendex sincroniza lo pendiente.',
     },
+  },
+]
+
+export interface ThemePreview {
+  id: string
+  label: string
+  description: string
+  image: string
+  alt: string
+}
+
+export const themePreviews: ThemePreview[] = [
+  {
+    id: 'claro',
+    label: 'Claro',
+    description:
+      'La paleta clara y cálida de Vendex para el día a día en el mostrador.',
+    image: sistemaClaro,
+    alt: 'Dashboard principal de Vendex 2.0 con el tema Claro: indicadores de ventas, gráfico de los últimos 30 días y estadísticas de ventas.',
+  },
+  {
+    id: 'cyberpunk',
+    label: 'Cyberpunk',
+    description: 'Fondo oscuro y acentos neón para quien prefiere alto contraste.',
+    image: sistemaCyberpunk,
+    alt: 'Dashboard principal de Vendex 2.0 con el tema Cyberpunk: fondo oscuro, indicadores de ventas, gráfico de los últimos 30 días y estadísticas de ventas.',
+  },
+  {
+    id: 'pink-blossom',
+    label: 'Pink Blossom',
+    description: 'Tonos rosados y suaves para un dashboard distinto.',
+    image: sistemaPink,
+    alt: 'Dashboard principal de Vendex 2.0 con el tema Pink Blossom: fondo rosado, indicadores de ventas, gráfico de los últimos 30 días y estadísticas de ventas.',
+  },
+  {
+    id: 'nature-breeze',
+    label: 'Nature Breeze',
+    description: 'Verdes suaves inspirados en tonos naturales.',
+    image: sistemaNature,
+    alt: 'Dashboard principal de Vendex 2.0 con el tema Nature Breeze: fondo verde claro, indicadores de ventas, gráfico de los últimos 30 días y estadísticas de ventas.',
+  },
+]
+
+export interface AppScreenPreview {
+  id: string
+  title: string
+  body: string
+  image: string
+  alt: string
+  portrait?: boolean
+}
+
+export const appScreens: AppScreenPreview[] = [
+  {
+    id: 'facturacion',
+    title: 'Facturación electrónica',
+    body: 'Cliente, inventario disponible, detalle de ítems y generación de la factura electrónica en una sola ventana.',
+    image: sistemaFacturacion,
+    alt: 'Ventana de factura de venta de Vendex 2.0 con el inventario disponible y el botón para generar la factura electrónica.',
+  },
+  {
+    id: 'inventario',
+    title: 'Inventario por ubicación',
+    body: 'Stock, costos, precios, proveedor y ubicaciones como A-1-7 en una tabla de trabajo.',
+    image: sistemaInventario,
+    alt: 'Ventana de gestión de inventario de Vendex 2.0 con códigos, costos, stock, ubicaciones y precios.',
+  },
+  {
+    id: 'caja',
+    title: 'Control de caja',
+    body: 'Monto inicial, ingresos, egresos, neto esperado, movimientos e historial de sesiones.',
+    image: sistemaCaja,
+    alt: 'Ventana de caja de Vendex 2.0 con monto inicial, ingresos, egresos, neto esperado y movimientos de la sesión.',
+  },
+  {
+    id: 'reporteria',
+    title: 'Reportería y análisis',
+    body: 'Ventas y compras por día, inventario por marca y por grupo, y notificaciones.',
+    image: sistemaReporteria,
+    alt: 'Dashboard de análisis de gráficos de Vendex 2.0 con ventas y compras por día e inventario por marca y grupo.',
+  },
+  {
+    id: 'login',
+    title: 'Acceso al sistema',
+    body: 'Inicio de sesión con usuario y contraseña para entrar a Vendex 2.0.',
+    image: sistemaLogin,
+    alt: 'Ventana de inicio de sesión de Vendex 2.0 con los campos de usuario y contraseña y el botón Ingresar.',
+    portrait: true,
   },
 ]
 
