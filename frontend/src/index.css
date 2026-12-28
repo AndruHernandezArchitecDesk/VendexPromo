@@ -1,24 +1,32 @@
 :root {
-  --ink: #0b251f;
-  --ink-raised: #123a30;
-  --ink-soft: #1c4a3f;
-  --paper: #eef0e8;
-  --paper-bright: #fbfaf4;
-  --amber: #ffc53d;
-  --amber-deep: #f0ad14;
-  --sage: #dbe5d8;
-  --sage-deep: #c3d4c6;
-  --text: #17251f;
-  --muted: #52625b;
-  --line: rgba(11, 37, 31, 0.16);
-  --line-strong: rgba(11, 37, 31, 0.36);
-  --on-ink: #f5f2e6;
-  --on-ink-muted: #a8bdb4;
-  --line-on-ink: rgba(245, 242, 230, 0.18);
+  /* Paleta 60 / 30 / 10: Zafiro profundo, Blanco Perla, Naranja Brasa */
+  --zafiro: #031224; /* HTML #031224 · CMYK 95, 66, 0, 98 */
+  --zafiro-rgb: 3, 18, 36;
+  --zafiro-elevado: #0a2039;
+  --zafiro-suave: #123152;
+  --zafiro-tenue: #3d506a;
+
+  --perla: #ece6dc;
+  --perla-rgb: 236, 230, 220;
+  --perla-brillo: #f8f4ed;
+  --perla-honda: #dfd7ca;
+  --perla-honda-fuerte: #cfc6b7;
+  --perla-tenue: rgba(236, 230, 220, 0.68);
+
+  --brasa: #ff5a12;
+  --brasa-rgb: 255, 90, 18;
+  --brasa-hover: #ff7437;
+  --brasa-hondo: #e64a06;
+  --brasa-texto: #ff7a45;
+
+  --line: rgba(3, 18, 36, 0.16);
+  --line-strong: rgba(3, 18, 36, 0.36);
+  --line-perla: rgba(236, 230, 220, 0.18);
+
   --danger: #a8361f;
   --danger-bg: #f9e7e0;
-  --success: #1c664b;
-  --success-bg: #ddeee4;
+  --success: #1f6b55;
+  --success-bg: #dcece5;
 
   --font-display: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
   --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,8 +39,8 @@
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.55;
-  color: var(--text);
-  background: var(--paper);
+  color: var(--zafiro);
+  background: var(--perla);
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -55,7 +63,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--paper);
+  background: var(--perla);
   text-rendering: optimizeLegibility;
 }
 
@@ -103,12 +111,12 @@ a {
 }
 
 ::selection {
-  background: var(--amber);
-  color: var(--ink);
+  background: var(--brasa);
+  color: var(--zafiro);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--zafiro);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -116,7 +124,7 @@ a {
 .on-dark :focus-visible,
 .site-header :focus-visible,
 .site-footer :focus-visible {
-  outline-color: var(--amber);
+  outline-color: var(--brasa-texto);
 }
 
 .sr-only {

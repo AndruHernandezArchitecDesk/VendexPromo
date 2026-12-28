@@ -442,7 +442,7 @@ export function ContactForm({ interestRequest }: ContactFormProps) {
       <div className="contact-form__footer">
         <button
           type="submit"
-          className="button button--amber"
+          className="button button--brasa"
           disabled={status === 'submitting'}
           aria-busy={status === 'submitting'}
         >

@@ -39,7 +39,7 @@ export function SiteHeader({ onRequestDemo }: SiteHeaderProps) {
 
         <div className="site-header__actions">
           <a
-            className="button button--amber button--small site-header__cta"
+            className="button button--brasa button--small site-header__cta"
             href="#contacto"
             onClick={handleDemoClick}
           >
@@ -72,7 +72,7 @@ export function SiteHeader({ onRequestDemo }: SiteHeaderProps) {
               </a>
             ))}
             <a
-              className="button button--amber mobile-nav__cta"
+              className="button button--brasa mobile-nav__cta"
               href="#contacto"
               onClick={handleDemoClick}
             >
