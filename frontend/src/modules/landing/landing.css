@@ -317,14 +317,177 @@ h3 {
    ========================================================================== */
 
 .hero {
+  --mesh-violet: 124, 58, 237;
+  --mesh-violet-soft: 167, 139, 250;
+  --mesh-green: 16, 185, 129;
+  --mesh-green-bright: 45, 212, 167;
+
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background: var(--ink);
   color: var(--on-ink);
   padding-block: clamp(3rem, 5.5vw, 5.5rem) clamp(5.25rem, 8vw, 7.5rem);
 }
 
+/* Fondo gradient mesh: violeta y verde sobre la tinta de marca.
+   Solo se anima transform (capas GPU) y las duraciones son muy lentas. */
+.hero__mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Velo de legibilidad: oscurece el lado del texto y funde la base con el
+   verde tinta para que el borde con la siguiente sección sea limpio. */
+.hero__mesh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 37, 31, 0.78) 0%,
+      rgba(11, 37, 31, 0.46) 34%,
+      rgba(11, 37, 31, 0) 64%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 37, 31, 0.22) 0%,
+      rgba(11, 37, 31, 0) 20%,
+      rgba(11, 37, 31, 0) 70%,
+      var(--ink) 100%
+    );
+}
+
+/* Grano sutil para evitar el banding de los degradados grandes. */
+.hero__mesh::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.hero__blob {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.hero__blob--violet-a {
+  top: -30%;
+  left: -14%;
+  width: clamp(480px, 60vw, 940px);
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--mesh-violet), 0.86) 0%,
+    rgba(var(--mesh-violet), 0.42) 42%,
+    rgba(var(--mesh-violet), 0) 100%
+  );
+  animation: mesh-violet-a 64s ease-in-out -6s infinite alternate;
+}
+
+.hero__blob--green-a {
+  top: 4%;
+  right: -18%;
+  width: clamp(440px, 54vw, 880px);
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--mesh-green), 0.7) 0%,
+    rgba(var(--mesh-green), 0.32) 44%,
+    rgba(var(--mesh-green), 0) 100%
+  );
+  animation: mesh-green-a 82s ease-in-out -24s infinite alternate;
+}
+
+.hero__blob--violet-b {
+  bottom: -36%;
+  left: 22%;
+  width: clamp(380px, 44vw, 720px);
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--mesh-violet-soft), 0.5) 0%,
+    rgba(var(--mesh-violet-soft), 0.22) 46%,
+    rgba(var(--mesh-violet-soft), 0) 100%
+  );
+  animation: mesh-violet-b 92s ease-in-out -40s infinite alternate;
+}
+
+.hero__blob--green-b {
+  top: -26%;
+  left: 40%;
+  width: clamp(320px, 36vw, 600px);
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--mesh-green-bright), 0.42) 0%,
+    rgba(var(--mesh-green-bright), 0.16) 46%,
+    rgba(var(--mesh-green-bright), 0) 100%
+  );
+  animation: mesh-green-b 70s ease-in-out -30s infinite alternate;
+}
+
+@keyframes mesh-violet-a {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(9%, 6%, 0) scale(1.12) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(2%, 12%, 0) scale(0.96) rotate(-8deg);
+  }
+}
+
+@keyframes mesh-green-a {
+  0% {
+    transform: translate3d(4%, 4%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-10%, 10%, 0) scale(1.14) rotate(-14deg);
+  }
+  100% {
+    transform: translate3d(-2%, -6%, 0) scale(0.94) rotate(8deg);
+  }
+}
+
+@keyframes mesh-violet-b {
+  0% {
+    transform: translate3d(0, 4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14%, -8%, 0) scale(1.16);
+  }
+  100% {
+    transform: translate3d(-8%, -2%, 0) scale(0.92);
+  }
+}
+
+@keyframes mesh-green-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12%, 12%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(8%, 4%, 0) scale(0.9);
+  }
+}
+
 .hero__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(2.25rem, 5vw, 4.75rem);
@@ -513,6 +676,37 @@ h3 {
 
   .invoice-wrap {
     width: min(100%, 430px);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__blob--violet-b,
+  .hero__blob--green-b {
+    display: none;
+  }
+
+  .hero__blob--violet-a {
+    width: 120vw;
+    top: -14%;
+    left: -36%;
+  }
+
+  .hero__blob--green-a {
+    width: 110vw;
+    top: auto;
+    bottom: -24%;
+    right: -40%;
+  }
+
+  .hero__mesh::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(11, 37, 31, 0.55) 0%,
+        rgba(11, 37, 31, 0.35) 45%,
+        rgba(11, 37, 31, 0) 72%,
+        var(--ink) 100%
+      );
   }
 }
 
@@ -2271,6 +2465,11 @@ h3 {
   .vetxi-note {
     animation: none;
     opacity: 1;
+  }
+
+  .hero__blob {
+    animation: none;
+    will-change: auto;
   }
 
   .modules__panel,

@@ -10,6 +10,13 @@ interface HeroProps {
 export function Hero({ onRequestDemo, onRequestTrial }: HeroProps) {
   return (
     <section id="inicio" className="hero on-dark">
+      <div className="hero__mesh" aria-hidden="true">
+        <span className="hero__blob hero__blob--violet-a" />
+        <span className="hero__blob hero__blob--green-a" />
+        <span className="hero__blob hero__blob--violet-b" />
+        <span className="hero__blob hero__blob--green-b" />
+      </div>
+
       <div className="container hero__grid">
         <div className="hero__copy">
           <h1 className="hero__title">El que se anticipa a tu negocio.</h1>
