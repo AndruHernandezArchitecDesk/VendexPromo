@@ -19,7 +19,7 @@ export function Hero({ onRequestDemo, onRequestTrial }: HeroProps) {
 
       <div className="container hero__grid">
         <div className="hero__copy">
-          <h1 className="hero__title">El que se anticipa a tu negocio.</h1>
+          <h1 className="hero__title">Más que un ERP, un aliado inteligente.</h1>
           <p className="hero__lede">
             Vendex 2.0 es el ERP de mostrador que factura al SRI, controla tu
             inventario por sucursal y te muestra caja, cartera y márgenes en

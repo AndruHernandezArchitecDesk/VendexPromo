@@ -15,7 +15,7 @@ public static class PublicProduct
     public static readonly PublicProductOverview Overview = new(
         Name: "Vendex",
         Version: "2.0",
-        Tagline: "El que se anticipa a tu negocio",
+        Tagline: "Más que un ERP, un aliado inteligente",
         Summary: "ERP de mostrador con facturación electrónica para Ecuador, inventario por sucursal, crédito, caja y reportería, potenciado con el agente de IA Vetxi.",
         AiAgent: new AiAgentInfo(
             "Vetxi",

@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="container site-footer__inner">
         <div className="site-footer__brand">
           <Logo />
-          <p>El que se anticipa a tu negocio.</p>
+          <p>Más que un ERP, un aliado inteligente.</p>
         </div>
 
         <nav className="site-footer__nav" aria-label="Enlaces del pie de página">
