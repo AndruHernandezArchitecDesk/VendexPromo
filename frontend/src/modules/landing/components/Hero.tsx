@@ -11,10 +11,10 @@ export function Hero({ onRequestDemo, onRequestTrial }: HeroProps) {
   return (
     <section id="inicio" className="hero on-dark">
       <div className="hero__mesh" aria-hidden="true">
-        <span className="hero__blob hero__blob--azure-a" />
-        <span className="hero__blob hero__blob--azure-b" />
-        <span className="hero__blob hero__blob--ember" />
-        <span className="hero__blob hero__blob--pearl" />
+        <span className="hero__blob hero__blob--blue-a" />
+        <span className="hero__blob hero__blob--orange-a" />
+        <span className="hero__blob hero__blob--blue-b" />
+        <span className="hero__blob hero__blob--orange-b" />
       </div>
 
       <div className="container hero__grid">
