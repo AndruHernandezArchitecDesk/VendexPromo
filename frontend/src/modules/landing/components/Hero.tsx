@@ -51,6 +51,24 @@ export function Hero({ onRequestDemo, onRequestTrial }: HeroProps) {
         <div className="hero__stage">
           <figure className="invoice-wrap">
             <div className="invoice-frame">
+              <div className="invoice-docs" aria-hidden="true">
+                <span className="invoice-doc invoice-doc--retention">
+                  <span className="invoice-doc__label">Retención</span>
+                  <span className="invoice-doc__meta">RT-001-002-000018</span>
+                </span>
+                <span className="invoice-doc invoice-doc--credit">
+                  <span className="invoice-doc__label">Nota de crédito</span>
+                  <span className="invoice-doc__meta">NC-001-002-000042</span>
+                </span>
+                <span className="invoice-doc invoice-doc--debit">
+                  <span className="invoice-doc__label">Nota de débito</span>
+                  <span className="invoice-doc__meta">ND-001-002-000007</span>
+                </span>
+                <span className="invoice-doc invoice-doc--remission">
+                  <span className="invoice-doc__label">Guía de remisión</span>
+                  <span className="invoice-doc__meta">GR-001-002-000011</span>
+                </span>
+              </div>
               <span className="invoice-badge">
                 <CheckIcon />
                 Autorizada por el SRI
