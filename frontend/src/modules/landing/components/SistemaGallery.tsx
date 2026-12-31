@@ -1,28 +1,35 @@
 import { appScreens, themePreviews } from '../content'
-import { GlassyCarousel, type CarouselSlide } from './GlassyCarousel'
+import {
+  ExpandingGallery,
+  type ExpandingGallerySlide,
+} from './ExpandingGallery'
 
 interface SistemaGalleryProps {
   onRequestDemo: () => void
 }
 
-const gallerySlides: CarouselSlide[] = [
-  ...themePreviews.map((theme) => ({
-    id: `tema-${theme.id}`,
-    tag: 'Dashboard',
-    title: `Tema ${theme.label}`,
-    description: theme.description,
-    image: theme.image,
-    alt: theme.alt,
-    swatch: theme.id,
-  })),
-  ...appScreens.map((screen) => ({
+const dashboardTheme = themePreviews[0]
+
+const galleryPanels: ExpandingGallerySlide[] = [
+  ...(dashboardTheme
+    ? [
+        {
+          id: `tema-${dashboardTheme.id}`,
+          tag: 'Dashboard',
+          title: `Tema ${dashboardTheme.label}`,
+          description: dashboardTheme.description,
+          image: dashboardTheme.image,
+          alt: dashboardTheme.alt,
+        },
+      ]
+    : []),
+  ...appScreens.slice(0, 4).map((screen) => ({
     id: `pantalla-${screen.id}`,
-    tag: screen.portrait ? 'Acceso' : 'Módulo',
+    tag: 'Módulo',
     title: screen.title,
     description: screen.body,
     image: screen.image,
     alt: screen.alt,
-    portrait: screen.portrait,
   })),
 ]
 
@@ -39,14 +46,13 @@ export function SistemaGallery({ onRequestDemo }: SistemaGalleryProps) {
             Así se ve Vendex 2.0.
           </h2>
           <p>
-            Capturas reales del sistema con datos de demostración. Recorre los
-            temas del dashboard, la facturación, el inventario, la caja y la
-            reportería.
+            Capturas reales del sistema con datos de demostración. Recorre el
+            dashboard, la facturación, el inventario, la caja y la reportería.
           </p>
         </div>
 
-        <GlassyCarousel
-          slides={gallerySlides}
+        <ExpandingGallery
+          slides={galleryPanels}
           ariaLabel="Capturas de Vendex 2.0"
         />
 
