@@ -16,12 +16,22 @@ export function ProblemsSection() {
         </div>
 
         <ul className="problems__list">
-          {problems.map((problem) => (
-            <li key={problem.title} className="problems__item">
-              <h3>{problem.title}</h3>
-              <p>{problem.body}</p>
-            </li>
-          ))}
+          {problems.map((problem, index) => {
+            const itemClass =
+              index === 0
+                ? 'problems__item problems__item--feature'
+                : `problems__item problems__item--side problems__item--side-${index}`
+
+            return (
+              <li key={problem.title} className={itemClass}>
+                <span className="problems__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3>{problem.title}</h3>
+                <p>{problem.body}</p>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
