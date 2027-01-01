@@ -16,6 +16,9 @@ import temaPinkBlossomCaja from '../../assets/capturas/tema-pink-blossom-caja.we
 import temaNatureBreezeFacturacion from '../../assets/capturas/tema-nature-breeze-facturacion.webp'
 import temaNatureBreezeInventario from '../../assets/capturas/tema-nature-breeze-inventario.webp'
 import temaNatureBreezeCaja from '../../assets/capturas/tema-nature-breeze-caja.webp'
+import temaCyberpunkReporteria from '../../assets/capturas/tema-cyberpunk-reporteria.webp'
+import temaPinkBlossomReporteria from '../../assets/capturas/tema-pink-blossom-reporteria.webp'
+import temaNatureBreezeReporteria from '../../assets/capturas/tema-nature-breeze-reporteria.webp'
 
 export type ContactInterest = 'trial' | 'demo' | 'info'
 
@@ -382,6 +385,7 @@ export interface ThemeGallery {
     facturacion: string
     inventario: string
     caja: string
+    reporteria: string
   }
 }
 
@@ -394,6 +398,7 @@ export const themeGalleries: ThemeGallery[] = [
       facturacion: sistemaFacturacion,
       inventario: sistemaInventario,
       caja: sistemaCaja,
+      reporteria: sistemaReporteria,
     },
   },
   {
@@ -404,6 +409,7 @@ export const themeGalleries: ThemeGallery[] = [
       facturacion: temaCyberpunkFacturacion,
       inventario: temaCyberpunkInventario,
       caja: temaCyberpunkCaja,
+      reporteria: temaCyberpunkReporteria,
     },
   },
   {
@@ -414,6 +420,7 @@ export const themeGalleries: ThemeGallery[] = [
       facturacion: temaPinkBlossomFacturacion,
       inventario: temaPinkBlossomInventario,
       caja: temaPinkBlossomCaja,
+      reporteria: temaPinkBlossomReporteria,
     },
   },
   {
@@ -424,6 +431,7 @@ export const themeGalleries: ThemeGallery[] = [
       facturacion: temaNatureBreezeFacturacion,
       inventario: temaNatureBreezeInventario,
       caja: temaNatureBreezeCaja,
+      reporteria: temaNatureBreezeReporteria,
     },
   },
 ]
@@ -453,9 +461,9 @@ export const appScreens: AppScreenPreview[] = [
   {
     id: 'reporteria',
     title: 'Reportería y análisis',
-    body: 'Ventas y compras por día, inventario por marca y por grupo, y notificaciones.',
+    body: 'Centro de reportes con accesos directos a ventas, inventario, finanzas y reportes favoritos.',
     image: sistemaReporteria,
-    alt: 'Dashboard de análisis de gráficos de Vendex 2.0 con ventas y compras por día e inventario por marca y grupo.',
+    alt: 'Centro de reportes de Vendex 2.0 con accesos a reportes de ventas, inventario, finanzas y productos.',
   },
   {
     id: 'login',

@@ -55,8 +55,8 @@ export function SistemaGallery({ onRequestDemo }: SistemaGalleryProps) {
       tag: 'Módulo',
       title: reporteria.title,
       description: reporteria.body,
-      image: reporteria.image,
-      alt: reporteria.alt,
+      image: activeTheme.modules.reporteria,
+      alt: `${reporteria.alt} Tema ${activeTheme.label}.`,
     },
   ]
 
