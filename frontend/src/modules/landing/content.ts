@@ -7,6 +7,15 @@ import sistemaInventario from '../../assets/capturas/sistema-inventario.webp'
 import sistemaCaja from '../../assets/capturas/sistema-caja.webp'
 import sistemaReporteria from '../../assets/capturas/sistema-reporteria.webp'
 import sistemaLogin from '../../assets/capturas/sistema-login.webp'
+import temaCyberpunkFacturacion from '../../assets/capturas/tema-cyberpunk-facturacion.webp'
+import temaCyberpunkInventario from '../../assets/capturas/tema-cyberpunk-inventario.webp'
+import temaCyberpunkCaja from '../../assets/capturas/tema-cyberpunk-caja.webp'
+import temaPinkBlossomFacturacion from '../../assets/capturas/tema-pink-blossom-facturacion.webp'
+import temaPinkBlossomInventario from '../../assets/capturas/tema-pink-blossom-inventario.webp'
+import temaPinkBlossomCaja from '../../assets/capturas/tema-pink-blossom-caja.webp'
+import temaNatureBreezeFacturacion from '../../assets/capturas/tema-nature-breeze-facturacion.webp'
+import temaNatureBreezeInventario from '../../assets/capturas/tema-nature-breeze-inventario.webp'
+import temaNatureBreezeCaja from '../../assets/capturas/tema-nature-breeze-caja.webp'
 
 export type ContactInterest = 'trial' | 'demo' | 'info'
 
@@ -364,6 +373,60 @@ export interface AppScreenPreview {
   alt: string
   portrait?: boolean
 }
+
+export interface ThemeGallery {
+  id: string
+  label: string
+  preview: ThemePreview
+  modules: {
+    facturacion: string
+    inventario: string
+    caja: string
+  }
+}
+
+export const themeGalleries: ThemeGallery[] = [
+  {
+    id: 'claro',
+    label: 'Claro',
+    preview: themePreviews[0],
+    modules: {
+      facturacion: sistemaFacturacion,
+      inventario: sistemaInventario,
+      caja: sistemaCaja,
+    },
+  },
+  {
+    id: 'cyberpunk',
+    label: 'Cyberpunk',
+    preview: themePreviews[1],
+    modules: {
+      facturacion: temaCyberpunkFacturacion,
+      inventario: temaCyberpunkInventario,
+      caja: temaCyberpunkCaja,
+    },
+  },
+  {
+    id: 'pink-blossom',
+    label: 'Pink Blossom',
+    preview: themePreviews[2],
+    modules: {
+      facturacion: temaPinkBlossomFacturacion,
+      inventario: temaPinkBlossomInventario,
+      caja: temaPinkBlossomCaja,
+    },
+  },
+  {
+    id: 'nature-breeze',
+    label: 'Nature Breeze',
+    preview: themePreviews[3],
+    modules: {
+      facturacion: temaNatureBreezeFacturacion,
+      inventario: temaNatureBreezeInventario,
+      caja: temaNatureBreezeCaja,
+    },
+  },
+]
 
 export const appScreens: AppScreenPreview[] = [
   {

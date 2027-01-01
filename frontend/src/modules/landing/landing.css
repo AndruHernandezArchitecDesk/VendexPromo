@@ -641,17 +641,6 @@ h3 {
   animation: invoice-in 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
-/* Rectángulo naranja base al fondo de la pila */
-.invoice-frame::before {
-  content: '';
-  position: absolute;
-  inset: 18px -20px -20px 24px;
-  z-index: 0;
-  background: var(--brasa);
-  border-radius: 6px;
-  transform: rotate(3.2deg);
-}
-
 /* Comprobantes decorativos apilados detrás de la factura */
 .invoice-docs {
   position: absolute;
@@ -915,10 +904,6 @@ h3 {
 
   .invoice-doc__meta {
     font-size: 0.5rem;
-  }
-
-  .invoice-frame::before {
-    inset: 14px -10px -16px 16px;
   }
 
   .invoice-doc--retention {
@@ -1476,6 +1461,69 @@ h3 {
   color: var(--perla-tenue);
 }
 
+.gallery-themes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin-top: clamp(0.9rem, 1.6vw, 1.35rem);
+}
+
+.gallery-themes__label {
+  color: var(--perla-tenue);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gallery-themes__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gallery-themes__button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.95rem;
+  color: var(--perla);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1;
+  background: rgba(3, 18, 36, 0.46);
+  border: 1px solid rgba(236, 230, 220, 0.26);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.gallery-themes__button:hover {
+  background: rgba(236, 230, 220, 0.12);
+  border-color: rgba(236, 230, 220, 0.55);
+  transform: translateY(-1px);
+}
+
+.gallery-themes__button[aria-pressed='true'] {
+  color: var(--zafiro);
+  background: var(--brasa);
+  border-color: var(--brasa);
+}
+
+.gallery-themes__button:focus-visible {
+  outline: 2px solid var(--brasa);
+  outline-offset: 2px;
+}
+
 /* Expanding gallery — 5 paneles verticales, activo al 60 % y transición 400ms ease. */
 
 .expanding-gallery {
@@ -1992,6 +2040,15 @@ h3 {
 }
 
 @media (max-width: 760px) {
+  .gallery-themes {
+    gap: 0.5rem 0.65rem;
+  }
+
+  .gallery-themes__button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.76rem;
+  }
+
   .expanding-gallery__panels {
     --expanding-gap: 0.35rem;
     height: clamp(360px, 118vw, 460px);
@@ -3189,6 +3246,7 @@ h3 {
     animation: none;
   }
 
+  .gallery-themes__button,
   .expanding-gallery__panels,
   .expanding-gallery__panel,
   .expanding-gallery__image,

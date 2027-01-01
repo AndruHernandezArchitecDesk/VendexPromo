@@ -1,4 +1,5 @@
-import { appScreens, themePreviews } from '../content'
+import { useState } from 'react'
+import { appScreens, themeGalleries } from '../content'
 import {
   ExpandingGallery,
   type ExpandingGallerySlide,
@@ -8,32 +9,57 @@ interface SistemaGalleryProps {
   onRequestDemo: () => void
 }
 
-const dashboardTheme = themePreviews[0]
-
-const galleryPanels: ExpandingGallerySlide[] = [
-  ...(dashboardTheme
-    ? [
-        {
-          id: `tema-${dashboardTheme.id}`,
-          tag: 'Dashboard',
-          title: `Tema ${dashboardTheme.label}`,
-          description: dashboardTheme.description,
-          image: dashboardTheme.image,
-          alt: dashboardTheme.alt,
-        },
-      ]
-    : []),
-  ...appScreens.slice(0, 4).map((screen) => ({
-    id: `pantalla-${screen.id}`,
-    tag: 'Módulo',
-    title: screen.title,
-    description: screen.body,
-    image: screen.image,
-    alt: screen.alt,
-  })),
-]
-
 export function SistemaGallery({ onRequestDemo }: SistemaGalleryProps) {
+  const [activeThemeId, setActiveThemeId] = useState(themeGalleries[0].id)
+  const activeTheme =
+    themeGalleries.find((theme) => theme.id === activeThemeId) ??
+    themeGalleries[0]
+  const dashboardTheme = activeTheme.preview
+  const [facturacion, inventario, caja, reporteria] = appScreens
+
+  const galleryPanels: ExpandingGallerySlide[] = [
+    {
+      id: 'tema-dashboard',
+      tag: 'Dashboard',
+      title: `Tema ${activeTheme.label}`,
+      description: dashboardTheme.description,
+      image: dashboardTheme.image,
+      alt: dashboardTheme.alt,
+    },
+    {
+      id: 'pantalla-facturacion',
+      tag: 'Módulo',
+      title: facturacion.title,
+      description: facturacion.body,
+      image: activeTheme.modules.facturacion,
+      alt: `${facturacion.alt} Tema ${activeTheme.label}.`,
+    },
+    {
+      id: 'pantalla-inventario',
+      tag: 'Módulo',
+      title: inventario.title,
+      description: inventario.body,
+      image: activeTheme.modules.inventario,
+      alt: `${inventario.alt} Tema ${activeTheme.label}.`,
+    },
+    {
+      id: 'pantalla-caja',
+      tag: 'Módulo',
+      title: caja.title,
+      description: caja.body,
+      image: activeTheme.modules.caja,
+      alt: `${caja.alt} Tema ${activeTheme.label}.`,
+    },
+    {
+      id: 'pantalla-reporteria',
+      tag: 'Módulo',
+      title: reporteria.title,
+      description: reporteria.body,
+      image: reporteria.image,
+      alt: reporteria.alt,
+    },
+  ]
+
   return (
     <section
       id="sistema"
@@ -49,6 +75,29 @@ export function SistemaGallery({ onRequestDemo }: SistemaGalleryProps) {
             Capturas reales del sistema con datos de demostración. Recorre el
             dashboard, la facturación, el inventario, la caja y la reportería.
           </p>
+        </div>
+
+        <div
+          className="gallery-themes"
+          role="group"
+          aria-label="Tema de las capturas"
+        >
+          <span className="gallery-themes__label" aria-hidden="true">
+            Tema
+          </span>
+          <div className="gallery-themes__list">
+            {themeGalleries.map((theme) => (
+              <button
+                key={theme.id}
+                type="button"
+                className="gallery-themes__button"
+                aria-pressed={theme.id === activeTheme.id}
+                onClick={() => setActiveThemeId(theme.id)}
+              >
+                {theme.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <ExpandingGallery
