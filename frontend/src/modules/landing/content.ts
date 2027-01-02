@@ -523,6 +523,45 @@ export const vetxiPoints: VetxiPoint[] = [
   },
 ]
 
+export interface HeroVetxiSuggestion {
+  id: string
+  topic: string
+  text: string
+}
+
+export const heroVetxiSuggestions: HeroVetxiSuggestion[] = [
+  {
+    id: 'stock',
+    topic: 'Inventario',
+    text: 'Revisa el stock de tus productos más vendidos: reponer a tiempo evita perder ventas en mostrador.',
+  },
+  {
+    id: 'margen',
+    topic: 'Rentabilidad',
+    text: 'Compara el margen por producto cada semana: hay ítems que venden mucho y dejan poco.',
+  },
+  {
+    id: 'sri',
+    topic: 'Facturación',
+    text: 'Deja que Vendex reintente las facturas pendientes del SRI: un comprobante en cola no debe frenar tu caja.',
+  },
+  {
+    id: 'cartera',
+    topic: 'Cartera',
+    text: 'Envía recordatorios a clientes con saldo vencido; recuperar cartera mejora tu liquidez sin esperar el cierre del mes.',
+  },
+  {
+    id: 'sucursales',
+    topic: 'Ventas',
+    text: 'Mira las ventas por sucursal: el mismo producto no rinde igual en todas y conviene mover stock.',
+  },
+  {
+    id: 'caja',
+    topic: 'Caja',
+    text: 'Cierra la caja a diario y revisa ingresos y egresos: detectar diferencias a tiempo evita sorpresas.',
+  },
+]
+
 export interface EvidenceLevel {
   level: string
   description: string

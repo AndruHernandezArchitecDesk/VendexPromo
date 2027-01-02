@@ -1,6 +1,6 @@
-import { VetxiMark } from '../../../shared/components/BrandMarks'
 import { CheckIcon } from '../../../shared/components/Icons'
 import facturaRide from '../../../assets/capturas/factura-ride.webp'
+import { HeroVetxi } from './HeroVetxi'
 
 interface HeroProps {
   onRequestDemo: () => void
@@ -81,15 +81,8 @@ export function Hero({ onRequestDemo, onRequestTrial }: HeroProps) {
                 height={1124}
                 decoding="async"
               />
+              <HeroVetxi />
             </div>
-
-            <aside className="vetxi-note">
-              <VetxiMark className="vetxi-note__mark" />
-              <p>
-                <strong>Vetxi</strong>
-                Quedan 6 amortiguadores en la matriz y 2 en la sucursal Norte.
-              </p>
-            </aside>
 
             <figcaption className="invoice-caption">
               Factura real emitida con Vendex en ambiente de pruebas. Datos
